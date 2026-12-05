@@ -10,7 +10,8 @@
 		646F4A7B2F35C74300A4FAFB /* LNPopupUI in Frameworks */ = {isa = PBXBuildFile; productRef = 646F4A7A2F35C74300A4FAFB /* LNPopupUI */; };
 		64A715B82F50360B00E61A28 /* LNPopupUI in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 646F4A7A2F35C74300A4FAFB /* LNPopupUI */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		64A7160D2F55823100E61A28 /* AlertKit in Frameworks */ = {isa = PBXBuildFile; productRef = 64A7160C2F55823100E61A28 /* AlertKit */; };
-		64D93BEB2F2AFACF00B13EAA /* HotwireNative in Frameworks */ = {isa = PBXBuildFile; productRef = 64D93BEA2F2AFACF00B13EAA /* HotwireNative */; };
+		64A716222F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 64A716212F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI */; };
+		64A716242F7A1B2000E61A28 /* KMPObservableViewModelCore in Frameworks */ = {isa = PBXBuildFile; productRef = 64A716232F7A1B2000E61A28 /* KMPObservableViewModelCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -32,7 +33,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		64ADE2712F29ACA6002615D0 /* Exceptions for "iosApp" folder in "iosApp" target */ = {
+		64ADE2712F29ACA6002615D0 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -45,7 +46,11 @@
 		64ADE2612F29ACA5002615D0 /* iosApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				64ADE2712F29ACA6002615D0 /* Exceptions for "iosApp" folder in "iosApp" target */,
+				64ADE2712F29ACA6002615D0 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -57,9 +62,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				64D93BEB2F2AFACF00B13EAA /* HotwireNative in Frameworks */,
 				646F4A7B2F35C74300A4FAFB /* LNPopupUI in Frameworks */,
 				64A7160D2F55823100E61A28 /* AlertKit in Frameworks */,
+				64A716222F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI in Frameworks */,
+				64A716242F7A1B2000E61A28 /* KMPObservableViewModelCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,9 +110,10 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
-				64D93BEA2F2AFACF00B13EAA /* HotwireNative */,
 				646F4A7A2F35C74300A4FAFB /* LNPopupUI */,
 				64A7160C2F55823100E61A28 /* AlertKit */,
+				64A716212F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI */,
+				64A716232F7A1B2000E61A28 /* KMPObservableViewModelCore */,
 			);
 			productName = iosApp;
 			productReference = 64ADE25F2F29ACA5002615D0 /* iosApp.app */;
@@ -137,9 +144,9 @@
 			mainGroup = 64ADE2562F29ACA5002615D0;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				64D93BE92F2AFACF00B13EAA /* XCRemoteSwiftPackageReference "hotwire-native-ios" */,
 				646F4A792F35C74300A4FAFB /* XCRemoteSwiftPackageReference "LNPopupUI" */,
 				64A7160B2F55823100E61A28 /* XCRemoteSwiftPackageReference "AlertKit" */,
+				64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 64ADE2602F29ACA5002615D0 /* Products */;
@@ -179,7 +186,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\nexport JAVA_HOME=\"${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}\"\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\nexport JAVA_HOME=\"${JAVA_HOME:-$(/usr/libexec/java_home -v 21)}\"\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -210,7 +217,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -241,7 +248,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -410,7 +417,7 @@
 			repositoryURL = "https://github.com/LeoNatan/LNPopupUI";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.0;
+				minimumVersion = 4.0.4;
 			};
 		};
 		64A7160B2F55823100E61A28 /* XCRemoteSwiftPackageReference "AlertKit" */ = {
@@ -421,12 +428,12 @@
 				minimumVersion = 5.1.9;
 			};
 		};
-		64D93BE92F2AFACF00B13EAA /* XCRemoteSwiftPackageReference "hotwire-native-ios" */ = {
+		64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/hotwired/hotwire-native-ios";
+			repositoryURL = "https://github.com/rickclephas/KMP-ObservableViewModel.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = "1.3.0-beta";
+				kind = exactVersion;
+				version = 1.0.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -442,10 +449,15 @@
 			package = 64A7160B2F55823100E61A28 /* XCRemoteSwiftPackageReference "AlertKit" */;
 			productName = AlertKit;
 		};
-		64D93BEA2F2AFACF00B13EAA /* HotwireNative */ = {
+		64A716212F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 64D93BE92F2AFACF00B13EAA /* XCRemoteSwiftPackageReference "hotwire-native-ios" */;
-			productName = HotwireNative;
+			package = 64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */;
+			productName = KMPObservableViewModelSwiftUI;
+		};
+		64A716232F7A1B2000E61A28 /* KMPObservableViewModelCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */;
+			productName = KMPObservableViewModelCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -15,8 +15,8 @@ struct PlayerControl: View {
 
     var body: some View {
         let progressValue = duration > 0 ? (currentPosition / duration) : 0
-        let currentPositionText = enabled ? DurationFormatter.companion.string(duration: currentPosition) : NONE_DURATION_TEXT
-        let durationText = enabled ? DurationFormatter.companion.string(duration: duration) : NONE_DURATION_TEXT
+        let currentPositionText = enabled ? DurationFormatter.companion.string(duration: currentPosition) : ConstantsKt.NONE_DURATION_TEXT
+        let durationText = enabled ? DurationFormatter.companion.string(duration: duration) : ConstantsKt.NONE_DURATION_TEXT
 
         VStack {
             PlayerSlider(value: Binding(

@@ -1,13 +1,14 @@
 package org.blackcandy.shared.viewmodels
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutinesState
+import com.rickclephas.kmp.observableviewmodel.MutableStateFlow
+import com.rickclephas.kmp.observableviewmodel.ViewModel
+import com.rickclephas.kmp.observableviewmodel.launch
+import com.rickclephas.kmp.observableviewmodel.stateIn
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.blackcandy.shared.data.ServerAddressRepository
 import org.blackcandy.shared.data.SystemInfoRepository
 import org.blackcandy.shared.data.UserRepository
@@ -28,9 +29,10 @@ class LoginViewModel(
     private val serverAddressRepository: ServerAddressRepository,
     private val userRepository: UserRepository,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(LoginUiState())
+    private val _uiState = MutableStateFlow(viewModelScope, LoginUiState())
 
-    val uiState =
+    @NativeCoroutinesState
+    val uiState: StateFlow<LoginUiState> =
         combine(
             _uiState,
             serverAddressRepository.getServerAddressFlow(),
@@ -40,11 +42,7 @@ class LoginViewModel(
                 serverAddress = state.serverAddress ?: serverAddress,
                 currentUser = currentUser,
             )
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = LoginUiState(),
-        )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LoginUiState())
 
     fun updateServerAddress(serverAddress: String) {
         _uiState.update { it.copy(serverAddress = serverAddress) }
@@ -105,11 +103,11 @@ class LoginViewModel(
         }
     }
 
-    fun login(onSuccess: (String) -> Unit = {}) {
+    fun login(onSuccess: () -> Unit = {}) {
         viewModelScope.launch {
             when (val result = userRepository.login(uiState.value.email, uiState.value.password)) {
                 is TaskResult.Success -> {
-                    onSuccess(result.data)
+                    onSuccess()
                 }
 
                 is TaskResult.Failure -> {

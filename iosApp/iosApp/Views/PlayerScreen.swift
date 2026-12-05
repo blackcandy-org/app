@@ -1,18 +1,21 @@
 import SwiftUI
+import KMPObservableViewModelSwiftUI
 import LNPopupUI
 import sharedKit
 
 struct PlayerScreen: View {
-    private let viewModel: PlayerViewModel = KoinHelper().getPlayerViewModel()
+    @StateViewModel private var viewModel: PlayerViewModel = KoinHelper().getPlayerViewModel()
 
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @State private var path = NavigationPath()
     @State private var albumImage: UIImage?
-    @State private var currentSong: Song?
-    @State private var isPlaying = false
 
     var body: some View {
-        Observing(viewModel.uiState) { uiState in
+        let uiState = viewModel.uiState
+        let currentSong = uiState.musicState.currentSong
+        let isPlaying = uiState.musicState.isPlaying
+
+        Group {
             if horizontalSizeClass == .regular {
                 HStack(spacing: CustomStyle.spacing(.ultraWide)) {
                     FullPlayer(
@@ -41,7 +44,7 @@ struct PlayerScreen: View {
                         .padding(CustomStyle.spacing(.medium))
                         .cornerRadius(CustomStyle.cornerRadius(.large))
 
-                        PlayerPlaylist(
+                        CurrentPlaylist(
                             playlist: uiState.musicState.playlist,
                             currentSong: uiState.musicState.currentSong,
                             onItemClicked: { viewModel.playOn(songId: $0) },
@@ -66,15 +69,15 @@ struct PlayerScreen: View {
                         onNextButtonClicked: { viewModel.next() },
                         onPlayButtonClicked: { viewModel.play() },
                         onPauseButtonClicked: { viewModel.pause() },
-                        onPlaylistButtonClicked: { path.append(Route.playlist) },
+                        onPlaylistButtonClicked: { path.append(Route.currentPlaylist) },
                         onModeSwitchButtonClicked: { viewModel.nextMode() },
                         onFavoriteButtonClicked: { viewModel.toggleFavorite() },
                         onSeek: { viewModel.seekToRatio(ratio: $0) }
                     )
                     .navigationDestination(for: Route.self) { route in
                         switch route {
-                        case .playlist:
-                            PlayerPlaylist(
+                        case .currentPlaylist:
+                            CurrentPlaylist(
                                 playlist: uiState.musicState.playlist,
                                 currentSong: uiState.musicState.currentSong,
                                 onItemClicked: { viewModel.playOn(songId: $0) },
@@ -147,15 +150,11 @@ struct PlayerScreen: View {
                 albumImage = nil
             }
         }
-        .collect(flow: viewModel.uiState) { state in
-            currentSong = state.musicState.currentSong
-            isPlaying = state.musicState.isPlaying
-        }
     }
 }
 
 extension PlayerScreen {
     enum Route: Hashable {
-        case playlist
+        case currentPlaylist
     }
 }

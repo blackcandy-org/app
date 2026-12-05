@@ -1,8 +1,7 @@
 package org.blackcandy.shared.viewmodels
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
+import com.rickclephas.kmp.observableviewmodel.ViewModel
+import com.rickclephas.kmp.observableviewmodel.launch
 import org.blackcandy.shared.data.CurrentPlaylistRepository
 import org.blackcandy.shared.media.MusicServiceController
 import org.blackcandy.shared.utils.TaskResult

@@ -7,11 +7,13 @@ struct AlertMessageCover {
             return ""
         }
 
-        switch onEnum(of: message) {
-        case .string(let string):
-            return string.value ?? ""
-        case .localizedString(let string):
-            return getLocalizedString(definedMessage: string.value)
+        switch message {
+        case let message as AlertMessage.String:
+            return message.value ?? ""
+        case let message as AlertMessage.LocalizedString:
+            return getLocalizedString(definedMessage: message.value)
+        default:
+            return ""
         }
     }
 
@@ -25,12 +27,27 @@ struct AlertMessageCover {
             return String(localized: "text.unsupported_app")
         case .addedToPlaylist:
             return String(localized: "text.added_to_playlist")
+        default:
+            return ""
+        }
+    }
+
+    static func getActionText(action: AlertMessage.Action) -> String {
+        switch action {
+        case .retry:
+            return String(localized: "label.retry")
+        default:
+            return ""
         }
     }
 }
 
 extension View {
-    @ViewBuilder func alertMessage(_ message: AlertMessage?, onShown: @escaping () -> Void) -> some View {
+    @ViewBuilder func alertMessage(
+        _ message: AlertMessage?,
+        onShown: @escaping () -> Void,
+        onAction: ((AlertMessage.Action) -> Void)? = nil
+    ) -> some View {
         let alertMessage = AlertMessageCover.toString(message)
 
         alert(
@@ -42,7 +59,12 @@ extension View {
                     if !presented { onShown() }
                 }
             )
-        ) {}
+        ) {
+            if let onAction, let action = message?.action {
+                Button(AlertMessageCover.getActionText(action: action)) { onAction(action) }
+                Button("label.ok", role: .cancel) {}
+            }
+        }
     }
 
 }

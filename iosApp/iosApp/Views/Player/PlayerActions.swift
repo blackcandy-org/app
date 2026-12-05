@@ -59,14 +59,12 @@ struct PlayerActions: View {
 
     func playbackModeIcon(_ mode: PlaybackMode) -> some View {
         let iconName = switch mode {
-        case .noRepeat:
-            "repeat"
-        case .repeat:
-            "repeat"
         case .repeatOne:
             "repeat.1"
         case .shuffle:
             "shuffle"
+        default:
+            "repeat"
         }
 
         return Image(systemName: iconName)
