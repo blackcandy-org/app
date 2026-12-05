@@ -1,6 +1,6 @@
 package org.blackcandy.shared.viewmodels
 
-import androidx.lifecycle.ViewModel
+import com.rickclephas.kmp.observableviewmodel.ViewModel
 import kotlinx.coroutines.runBlocking
 import org.blackcandy.shared.data.UserRepository
 

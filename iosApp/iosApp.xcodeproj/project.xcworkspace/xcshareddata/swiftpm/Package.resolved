@@ -11,6 +11,15 @@
       }
     },
     {
+      "identity" : "kmp-observableviewmodel",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rickclephas/KMP-ObservableViewModel.git",
+      "state" : {
+        "revision" : "b7976b0854921f7fa7b4d5fb3d5b029438a1b32d",
+        "version" : "1.0.3"
+      }
+    },
+    {
       "identity" : "lnpopupcontroller",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/LeoNatan/LNPopupController.git",

@@ -10,6 +10,8 @@
 		646F4A7B2F35C74300A4FAFB /* LNPopupUI in Frameworks */ = {isa = PBXBuildFile; productRef = 646F4A7A2F35C74300A4FAFB /* LNPopupUI */; };
 		64A715B82F50360B00E61A28 /* LNPopupUI in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 646F4A7A2F35C74300A4FAFB /* LNPopupUI */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		64A7160D2F55823100E61A28 /* AlertKit in Frameworks */ = {isa = PBXBuildFile; productRef = 64A7160C2F55823100E61A28 /* AlertKit */; };
+		64A716222F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 64A716212F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI */; };
+		64A716242F7A1B2000E61A28 /* KMPObservableViewModelCore in Frameworks */ = {isa = PBXBuildFile; productRef = 64A716232F7A1B2000E61A28 /* KMPObservableViewModelCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -31,7 +33,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		64ADE2712F29ACA6002615D0 /* Exceptions for "iosApp" folder in "iosApp" target */ = {
+		64ADE2712F29ACA6002615D0 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -44,7 +46,11 @@
 		64ADE2612F29ACA5002615D0 /* iosApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				64ADE2712F29ACA6002615D0 /* Exceptions for "iosApp" folder in "iosApp" target */,
+				64ADE2712F29ACA6002615D0 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -58,6 +64,8 @@
 			files = (
 				646F4A7B2F35C74300A4FAFB /* LNPopupUI in Frameworks */,
 				64A7160D2F55823100E61A28 /* AlertKit in Frameworks */,
+				64A716222F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI in Frameworks */,
+				64A716242F7A1B2000E61A28 /* KMPObservableViewModelCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -104,6 +112,8 @@
 			packageProductDependencies = (
 				646F4A7A2F35C74300A4FAFB /* LNPopupUI */,
 				64A7160C2F55823100E61A28 /* AlertKit */,
+				64A716212F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI */,
+				64A716232F7A1B2000E61A28 /* KMPObservableViewModelCore */,
 			);
 			productName = iosApp;
 			productReference = 64ADE25F2F29ACA5002615D0 /* iosApp.app */;
@@ -136,6 +146,7 @@
 			packageReferences = (
 				646F4A792F35C74300A4FAFB /* XCRemoteSwiftPackageReference "LNPopupUI" */,
 				64A7160B2F55823100E61A28 /* XCRemoteSwiftPackageReference "AlertKit" */,
+				64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 64ADE2602F29ACA5002615D0 /* Products */;
@@ -417,6 +428,14 @@
 				minimumVersion = 5.1.9;
 			};
 		};
+		64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rickclephas/KMP-ObservableViewModel.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.3;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -429,6 +448,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 64A7160B2F55823100E61A28 /* XCRemoteSwiftPackageReference "AlertKit" */;
 			productName = AlertKit;
+		};
+		64A716212F7A1B2000E61A28 /* KMPObservableViewModelSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */;
+			productName = KMPObservableViewModelSwiftUI;
+		};
+		64A716232F7A1B2000E61A28 /* KMPObservableViewModelCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 64A716202F7A1B2000E61A28 /* XCRemoteSwiftPackageReference "KMP-ObservableViewModel" */;
+			productName = KMPObservableViewModelCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

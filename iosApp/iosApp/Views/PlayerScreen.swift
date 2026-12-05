@@ -1,18 +1,21 @@
 import SwiftUI
+import KMPObservableViewModelSwiftUI
 import LNPopupUI
 import sharedKit
 
 struct PlayerScreen: View {
-    @State private var viewModel: PlayerViewModel = KoinHelper().getPlayerViewModel()
+    @StateViewModel private var viewModel: PlayerViewModel = KoinHelper().getPlayerViewModel()
 
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @State private var path = NavigationPath()
     @State private var albumImage: UIImage?
-    @State private var currentSong: Song?
-    @State private var isPlaying = false
 
     var body: some View {
-        Observing(viewModel.uiState) { uiState in
+        let uiState = viewModel.uiState
+        let currentSong = uiState.musicState.currentSong
+        let isPlaying = uiState.musicState.isPlaying
+
+        Group {
             if horizontalSizeClass == .regular {
                 HStack(spacing: CustomStyle.spacing(.ultraWide)) {
                     FullPlayer(
@@ -146,10 +149,6 @@ struct PlayerScreen: View {
             } catch {
                 albumImage = nil
             }
-        }
-        .collect(flow: viewModel.uiState) { state in
-            currentSong = state.musicState.currentSong
-            isPlaying = state.musicState.isPlaying
         }
     }
 }

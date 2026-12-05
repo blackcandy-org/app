@@ -1,24 +1,25 @@
 import SwiftUI
+import KMPObservableViewModelSwiftUI
 import sharedKit
 
 struct HomeScreen: View {
-    @State private var viewModel: HomeViewModel = KoinHelper().getHomeViewModel()
+    @StateViewModel private var viewModel: HomeViewModel = KoinHelper().getHomeViewModel()
 
     var body: some View {
-        Observing(viewModel.uiState) { uiState in
-            ScrollView {
-                VStack(alignment: .leading, spacing: CustomStyle.spacing(.wide)) {
-                    AlbumSection(title: "label.recently_played", albums: uiState.recentlyPlayedAlbums)
-                    AlbumSection(title: "label.recently_added", albums: uiState.recentlyAddedAlbums)
-                }
-                .padding(CustomStyle.spacing(.medium))
+        let uiState = viewModel.uiState
+
+        ScrollView {
+            VStack(alignment: .leading, spacing: CustomStyle.spacing(.wide)) {
+                AlbumSection(title: "label.recently_played", albums: uiState.recentlyPlayedAlbums)
+                AlbumSection(title: "label.recently_added", albums: uiState.recentlyAddedAlbums)
             }
-            .alertMessage(
-                uiState.alertMessage,
-                onShown: { viewModel.alertMessageShown() },
-                onAction: { viewModel.alertActionPerformed(action: $0) }
-            )
+            .padding(CustomStyle.spacing(.medium))
         }
+        .alertMessage(
+            uiState.alertMessage,
+            onShown: { viewModel.alertMessageShown() },
+            onAction: { viewModel.alertActionPerformed(action: $0) }
+        )
         .navigationTitle("label.home")
     }
 }

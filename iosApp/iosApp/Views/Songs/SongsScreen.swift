@@ -1,50 +1,51 @@
 import SwiftUI
 import AlertKit
+import KMPObservableViewModelSwiftUI
 import sharedKit
 
 struct SongsScreen: View {
-    @State private var viewModel: SongsViewModel = KoinHelper().getSongsViewModel()
+    @StateViewModel private var viewModel: SongsViewModel = KoinHelper().getSongsViewModel()
 
     var body: some View {
-        Observing(viewModel.uiState) { uiState in
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    ForEach(uiState.songs, id: \.id) { song in
-                        SongItem(
-                            song: song,
-                            onPlayNext: { viewModel.playNext(songId: song.id) },
-                            onPlayLast: { viewModel.playLast(songId: song.id) }
-                        )
-                        .onTapGesture {
-                            viewModel.playNow(songId: song.id)
-                        }
-                        .onAppear {
-                            if song.id == uiState.songs.last?.id {
-                                viewModel.loadNextPage()
-                            }
+        let uiState = viewModel.uiState
+
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(uiState.songs, id: \.id) { song in
+                    SongItem(
+                        song: song,
+                        onPlayNext: { viewModel.playNext(songId: song.id) },
+                        onPlayLast: { viewModel.playLast(songId: song.id) }
+                    )
+                    .onTapGesture {
+                        viewModel.playNow(songId: song.id)
+                    }
+                    .onAppear {
+                        if song.id == uiState.songs.last?.id {
+                            viewModel.loadNextPage()
                         }
                     }
                 }
-                .padding(.vertical, CustomStyle.spacing(.narrow))
+            }
+            .padding(.vertical, CustomStyle.spacing(.narrow))
 
-                if uiState.isLoading && !uiState.songs.isEmpty {
-                    ProgressView()
-                        .padding(.bottom, CustomStyle.spacing(.medium))
-                }
+            if uiState.isLoading && !uiState.songs.isEmpty {
+                ProgressView()
+                    .padding(.bottom, CustomStyle.spacing(.medium))
             }
-            .overlay {
-                if uiState.songs.isEmpty && uiState.isLoading {
-                    ProgressView()
-                }
-            }
-            .alertMessage(
-                uiState.alertMessage?.action != nil ? uiState.alertMessage : nil,
-                onShown: { viewModel.alertMessageShown() },
-                onAction: { viewModel.alertActionPerformed(action: $0) }
-            )
         }
-        .collect(flow: viewModel.uiState) { uiState in
-            guard let alertMessage = uiState.alertMessage, alertMessage.action == nil else { return }
+        .overlay {
+            if uiState.songs.isEmpty && uiState.isLoading {
+                ProgressView()
+            }
+        }
+        .alertMessage(
+            uiState.alertMessage?.action != nil ? uiState.alertMessage : nil,
+            onShown: { viewModel.alertMessageShown() },
+            onAction: { viewModel.alertActionPerformed(action: $0) }
+        )
+        .onChange(of: uiState.alertMessage) { _, alertMessage in
+            guard let alertMessage, alertMessage.action == nil else { return }
 
             AlertKitAPI.present(
                 title: AlertMessageCover.toString(alertMessage),

@@ -1,13 +1,14 @@
 package org.blackcandy.shared.viewmodels
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutinesState
+import com.rickclephas.kmp.observableviewmodel.MutableStateFlow
+import com.rickclephas.kmp.observableviewmodel.ViewModel
+import com.rickclephas.kmp.observableviewmodel.launch
+import com.rickclephas.kmp.observableviewmodel.stateIn
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.blackcandy.shared.data.AlbumRepository
 import org.blackcandy.shared.models.Album
 import org.blackcandy.shared.models.AlertMessage
@@ -22,16 +23,13 @@ data class HomeUiState(
 class HomeViewModel(
     private val albumRepository: AlbumRepository,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(HomeUiState())
+    private val _uiState = MutableStateFlow(viewModelScope, HomeUiState())
 
-    val uiState =
+    @NativeCoroutinesState
+    val uiState: StateFlow<HomeUiState> =
         _uiState
             .onStart { load() }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.Lazily,
-                initialValue = HomeUiState(),
-            )
+            .stateIn(viewModelScope, SharingStarted.Lazily, HomeUiState())
 
     private fun load() {
         viewModelScope.launch {

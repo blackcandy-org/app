@@ -1,8 +1,9 @@
 import SwiftUI
+import KMPObservableViewModelSwiftUI
 import sharedKit
 
 struct ArtistsScreen: View {
-    @State private var viewModel: ArtistsViewModel = KoinHelper().getArtistsViewModel()
+    @StateViewModel private var viewModel: ArtistsViewModel = KoinHelper().getArtistsViewModel()
 
     private let columns = [
         GridItem(
@@ -13,39 +14,39 @@ struct ArtistsScreen: View {
     ]
 
     var body: some View {
-        Observing(viewModel.uiState) { uiState in
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: CustomStyle.spacing(.large)) {
-                    ForEach(uiState.artists, id: \.id) { artist in
-                        CoverCard(
-                            name: artist.name,
-                            imageUrl: artist.imageUrls.medium
-                        )
-                        .onAppear {
-                            if artist.id == uiState.artists.last?.id {
-                                viewModel.loadNextPage()
-                            }
+        let uiState = viewModel.uiState
+
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: CustomStyle.spacing(.large)) {
+                ForEach(uiState.artists, id: \.id) { artist in
+                    CoverCard(
+                        name: artist.name,
+                        imageUrl: artist.imageUrls.medium
+                    )
+                    .onAppear {
+                        if artist.id == uiState.artists.last?.id {
+                            viewModel.loadNextPage()
                         }
                     }
                 }
-                .padding(CustomStyle.spacing(.medium))
+            }
+            .padding(CustomStyle.spacing(.medium))
 
-                if uiState.isLoading && !uiState.artists.isEmpty {
-                    ProgressView()
-                        .padding(.bottom, CustomStyle.spacing(.medium))
-                }
+            if uiState.isLoading && !uiState.artists.isEmpty {
+                ProgressView()
+                    .padding(.bottom, CustomStyle.spacing(.medium))
             }
-            .overlay {
-                if uiState.artists.isEmpty && uiState.isLoading {
-                    ProgressView()
-                }
-            }
-            .alertMessage(
-                uiState.alertMessage,
-                onShown: { viewModel.alertMessageShown() },
-                onAction: { viewModel.alertActionPerformed(action: $0) }
-            )
         }
+        .overlay {
+            if uiState.artists.isEmpty && uiState.isLoading {
+                ProgressView()
+            }
+        }
+        .alertMessage(
+            uiState.alertMessage,
+            onShown: { viewModel.alertMessageShown() },
+            onAction: { viewModel.alertActionPerformed(action: $0) }
+        )
         .navigationTitle("label.artists")
     }
 }

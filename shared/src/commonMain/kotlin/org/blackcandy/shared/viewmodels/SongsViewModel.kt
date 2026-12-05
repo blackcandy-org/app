@@ -1,13 +1,14 @@
 package org.blackcandy.shared.viewmodels
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutinesState
+import com.rickclephas.kmp.observableviewmodel.MutableStateFlow
+import com.rickclephas.kmp.observableviewmodel.ViewModel
+import com.rickclephas.kmp.observableviewmodel.launch
+import com.rickclephas.kmp.observableviewmodel.stateIn
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.blackcandy.shared.api.Paged
 import org.blackcandy.shared.data.CurrentPlaylistRepository
 import org.blackcandy.shared.data.SongRepository
@@ -29,16 +30,13 @@ class SongsViewModel(
     private val currentPlaylistRepository: CurrentPlaylistRepository,
     private val musicServiceController: MusicServiceController,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(SongsUiState())
+    private val _uiState = MutableStateFlow(viewModelScope, SongsUiState())
 
-    val uiState =
+    @NativeCoroutinesState
+    val uiState: StateFlow<SongsUiState> =
         _uiState
             .onStart { loadFirstPage() }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.Lazily,
-                initialValue = SongsUiState(),
-            )
+            .stateIn(viewModelScope, SharingStarted.Lazily, SongsUiState())
 
     private fun loadFirstPage() {
         load { songRepository.getSongs() }

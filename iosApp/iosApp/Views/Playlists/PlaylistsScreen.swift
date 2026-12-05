@@ -1,40 +1,41 @@
 import SwiftUI
+import KMPObservableViewModelSwiftUI
 import sharedKit
 
 struct PlaylistsScreen: View {
-    @State private var viewModel: PlaylistsViewModel = KoinHelper().getPlaylistsViewModel()
+    @StateViewModel private var viewModel: PlaylistsViewModel = KoinHelper().getPlaylistsViewModel()
 
     var body: some View {
-        Observing(viewModel.uiState) { uiState in
-            ScrollView {
-                LazyVStack(spacing: 0) {
-                    ForEach(uiState.playlists, id: \.id) { playlist in
-                        PlaylistItem(playlist: playlist)
-                            .onAppear {
-                                if playlist.id == uiState.playlists.last?.id {
-                                    viewModel.loadNextPage()
-                                }
-                            }
-                    }
-                }
-                .padding(.vertical, CustomStyle.spacing(.narrow))
+        let uiState = viewModel.uiState
 
-                if uiState.isLoading && !uiState.playlists.isEmpty {
-                    ProgressView()
-                        .padding(.bottom, CustomStyle.spacing(.medium))
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(uiState.playlists, id: \.id) { playlist in
+                    PlaylistItem(playlist: playlist)
+                        .onAppear {
+                            if playlist.id == uiState.playlists.last?.id {
+                                viewModel.loadNextPage()
+                            }
+                        }
                 }
             }
-            .overlay {
-                if uiState.playlists.isEmpty && uiState.isLoading {
-                    ProgressView()
-                }
+            .padding(.vertical, CustomStyle.spacing(.narrow))
+
+            if uiState.isLoading && !uiState.playlists.isEmpty {
+                ProgressView()
+                    .padding(.bottom, CustomStyle.spacing(.medium))
             }
-            .alertMessage(
-                uiState.alertMessage,
-                onShown: { viewModel.alertMessageShown() },
-                onAction: { viewModel.alertActionPerformed(action: $0) }
-            )
         }
+        .overlay {
+            if uiState.playlists.isEmpty && uiState.isLoading {
+                ProgressView()
+            }
+        }
+        .alertMessage(
+            uiState.alertMessage,
+            onShown: { viewModel.alertMessageShown() },
+            onAction: { viewModel.alertActionPerformed(action: $0) }
+        )
         .navigationTitle("label.playlists")
     }
 }

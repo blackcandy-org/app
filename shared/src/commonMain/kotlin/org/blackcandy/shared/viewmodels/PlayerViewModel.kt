@@ -1,13 +1,14 @@
 package org.blackcandy.shared.viewmodels
 
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutinesState
+import com.rickclephas.kmp.observableviewmodel.MutableStateFlow
+import com.rickclephas.kmp.observableviewmodel.ViewModel
+import com.rickclephas.kmp.observableviewmodel.launch
+import com.rickclephas.kmp.observableviewmodel.stateIn
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.blackcandy.shared.data.CurrentPlaylistRepository
 import org.blackcandy.shared.data.FavoritePlaylistRepository
 import org.blackcandy.shared.media.MusicServiceController
@@ -26,9 +27,10 @@ class PlayerViewModel(
     private val favoritePlaylistRepository: FavoritePlaylistRepository,
     private val currentPlaylistRepository: CurrentPlaylistRepository,
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(PlayerUiState())
+    private val _uiState = MutableStateFlow(viewModelScope, PlayerUiState())
 
-    val uiState =
+    @NativeCoroutinesState
+    val uiState: StateFlow<PlayerUiState> =
         combine(
             _uiState,
             musicServiceController.musicState,
@@ -38,11 +40,7 @@ class PlayerViewModel(
                 musicState = musicState,
                 currentPosition = currentPosition,
             )
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = PlayerUiState(),
-        )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlayerUiState())
 
     fun previous() {
         musicServiceController.previous()
